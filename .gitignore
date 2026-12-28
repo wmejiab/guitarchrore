@@ -1,0 +1,22 @@
+bin/
+obj/
+*.user
+.vs/
+# Audio is never committed (see plan, section 7)
+*.mp3
+*.wav
+*.flac
+*.ogg
+*.m4a
+*.opus
+*.aac
+*.webm
+*.mp4
+accuracy-log.csv
+TestResults/
+
+# Downloaded datasets (GuitarSet, CC BY 4.0)
+datasets/
+
+# Generated sheets (may contain copyrighted lyrics)
+output/

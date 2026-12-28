@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <AssemblyName>GuitarChords</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="GuitarChords.WinForms.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GuitarChords.Core\GuitarChords.Core.csproj" />
+    <ProjectReference Include="..\GuitarChords.Audio\GuitarChords.Audio.csproj" />
+    <ProjectReference Include="..\GuitarChords.Pdf\GuitarChords.Pdf.csproj" />
+    <!-- Same JSON format as the console, so analyses saved here open there and vice versa. -->
+    <Compile Include="..\GuitarChords.Cli\AnalysisJson.cs" Link="AnalysisJson.cs" />
+  </ItemGroup>
+
+</Project>
