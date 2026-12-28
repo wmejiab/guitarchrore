@@ -2,6 +2,7 @@
 
 Detects guitar chords (major/minor) in a song and their timing. Phase 1: console engine.
 See `PLAN-GuitarChords.md` for the full plan.
+Guía en español de cómo funciona y cómo usarlo: [docs/guia-guitarchords.md](docs/guia-guitarchords.md).
 
 ## Requirements
 
