@@ -1,5 +1,6 @@
 bin/
 obj/
+publish/
 *.user
 .vs/
 # Audio is never committed (see plan, section 7)

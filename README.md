@@ -42,6 +42,15 @@ formats (`UniformResourceLocatorW`, `text/x-moz-url`, text, HTML); other links a
 with a message in the status line. It needs the same FFmpeg / yt-dlp on `PATH` and warns at
 start if one is missing. No extra packages: plain Windows Forms (`net10.0-windows`).
 
+To get one `GuitarChords.exe` (about 48 MB) that runs without .NET installed:
+
+```bash
+dotnet publish src/GuitarChords.WinForms -p:PublishProfile=win-x64
+```
+
+It lands in `publish/win-x64/` (self-contained, single file, compressed, no symbols). FFmpeg and yt-dlp are
+still needed on `PATH`. Windows Forms does not support trimming, so the .NET runtime is included whole.
+
 ## Chord sheet
 
 The console prints a chord sheet by default (`--segments` prints the raw detected spans instead):
