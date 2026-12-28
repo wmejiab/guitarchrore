@@ -48,8 +48,59 @@ To get one `GuitarChords.exe` (about 48 MB) that runs without .NET installed:
 dotnet publish src/GuitarChords.WinForms -p:PublishProfile=win-x64
 ```
 
-It lands in `publish/win-x64/` (self-contained, single file, compressed, no symbols). FFmpeg and yt-dlp are
-still needed on `PATH`. Windows Forms does not support trimming, so the .NET runtime is included whole.
+It lands in `publish/win-x64/` (self-contained, single file, compressed, no symbols) with the two
+dependency scripts next to it. Windows Forms does not support trimming, so the .NET runtime is included whole.
+
+## Distribution and dependencies
+
+What the published folder needs on another Windows 10/11 x64 machine:
+
+| Dependency | Where it comes from | Needed for |
+| --- | --- | --- |
+| .NET 10 runtime, Windows Forms | Inside `GuitarChords.exe` | Everything |
+| NWaves, PDFsharp 6.2.4, System.Security.Cryptography.Pkcs | Inside `GuitarChords.exe` | Audio math, PDF |
+| FFmpeg | Installed separately (`ffmpeg` on `PATH`) | Reading any audio, also YouTube's |
+| yt-dlp | Installed separately (`yt-dlp` on `PATH`) | YouTube links only |
+| Arial | Comes with Windows | The PDF |
+
+On first run .NET may extract a few native files to `%TEMP%\.net\GuitarChords\`; that is automatic.
+FFmpeg and yt-dlp are separate programs that GuitarChords runs from the command line, so they cannot
+live inside the exe. The app warns at start when one is missing.
+
+### Install and update scripts
+
+`scripts/` (and the published folder) has two scripts that use winget, so FFmpeg (`Gyan.FFmpeg`) and
+yt-dlp (`yt-dlp.yt-dlp`) keep getting updates and nothing has to be redistributed. Right click a script
+and choose "Ejecutar con PowerShell", or:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File install-dependencies.ps1
+powershell -ExecutionPolicy Bypass -File update-dependencies.ps1
+```
+
+- `install-dependencies.ps1` installs whichever of the two is missing, then checks both are on `PATH`.
+- `update-dependencies.ps1` upgrades both and prints their versions; a yt-dlp installed without winget
+  is updated with `yt-dlp -U`. Run it when YouTube links start failing: old yt-dlp versions stop working
+  when YouTube changes.
+
+Both need winget ("Instalador de aplicación" from Microsoft Store) and internet; they work in Windows
+PowerShell 5.1 and PowerShell 7. GuitarChords must be reopened afterwards to see the new `PATH`.
+
+### Shipping FFmpeg and yt-dlp with the exe instead
+
+Windows looks for a program in the folder of the exe that starts it before `PATH`, so `ffmpeg.exe` and
+`yt-dlp.exe` copied next to `GuitarChords.exe` should be found (not tested yet). The folder then grows to
+150 MB or more, and redistributing them brings obligations (not legal advice):
+
+- **FFmpeg** is LGPL or GPL depending on the build (the gyan.dev builds that winget installs are GPL).
+  Ship its license text and give access to the exact source of that build. Prefer an LGPL build (for
+  example BtbN's "lgpl" variant): GuitarChords only decodes audio. Running FFmpeg as a separate process
+  does not change the MIT license of this code.
+- **yt-dlp** is Unlicense (public domain), but its Windows exe bundles Python and other libraries:
+  include the third-party notices its release publishes. A bundled copy goes stale quickly; it updates
+  itself with `yt-dlp -U` only if its folder is writable (not under Program Files).
+- Recent yt-dlp releases announced that YouTube needs an external JavaScript runtime (such as Deno);
+  check its release notes before shipping.
 
 ## Chord sheet
 

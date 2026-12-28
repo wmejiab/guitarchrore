@@ -36,6 +36,23 @@ dotnet test GuitarChords.sln
 
 La ventana avisa al abrirse si falta FFmpeg o yt-dlp.
 
+### Ejecutable sin dependencias de .NET
+
+Para usarlo en otro equipo sin instalar .NET:
+
+```powershell
+dotnet publish src/GuitarChords.WinForms -p:PublishProfile=win-x64
+```
+
+En `publish/win-x64/` quedan `GuitarChords.exe` (unos 48 MB) y dos scripts. El .exe ya lleva dentro .NET, Windows Forms y las librerías del programa. FFmpeg y yt-dlp no pueden ir dentro, porque son programas aparte; se instalan con los scripts, que usan winget:
+
+| Script | Qué hace |
+| --- | --- |
+| `install-dependencies.ps1` | Instala FFmpeg y yt-dlp si faltan y comprueba que se encuentran |
+| `update-dependencies.ps1` | Los actualiza y muestra sus versiones; úsalo cuando fallen los links de YouTube |
+
+Se ejecutan con clic derecho, «Ejecutar con PowerShell». Necesitan winget e internet, y después hay que volver a abrir GuitarChords. También se pueden copiar `ffmpeg.exe` y `yt-dlp.exe` junto al .exe, pero eso obliga a cumplir sus licencias; el README lo explica.
+
 ## Uso con la ventana
 
 La ventana es la forma más sencilla: se arrastra la canción y se pulsa «Analizar». Se abre con:

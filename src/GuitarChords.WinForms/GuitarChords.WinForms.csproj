@@ -22,4 +22,10 @@
     <Compile Include="..\GuitarChords.Cli\AnalysisJson.cs" Link="AnalysisJson.cs" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- Published next to GuitarChords.exe (not inside it): they install and update FFmpeg and yt-dlp. -->
+    <None Include="..\..\scripts\*-dependencies.ps1" Link="%(Filename)%(Extension)"
+          CopyToOutputDirectory="Never" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+  </ItemGroup>
+
 </Project>
